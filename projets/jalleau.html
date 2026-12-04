@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width, initial-scale=1" name="viewport"/>
+        <meta content="Lucas Pernet — Freelance Art Director, Branding and Type Design" name="description"/>
+        <title>JALLEAU — Lucas Pernet</title>
+        <link href="../css/style.css" rel="stylesheet"/>
+        <script defer="" src="../js/config.js"></script>
+        <script defer src="../components/header.js"></script>
+        <script defer src="../components/footer.js"></script>
+        <script defer src="../components/work.js"></script>
+        <script defer src="../js/components.js"></script>
+        <script defer src="../js/project-list.js"></script>
+        <script defer src="../js/gallery-index.js"></script>
+        <script defer src="../js/bento.js"></script>
+        <script defer="" src="../js/main.js"></script>
+        <link href="../images/favicon.svg" rel="icon" type="image/svg+xml"/>
+    </head>
+    <body data-root="../" class="">
+        <div data-component="skip"></div>
+        <!-- HEADER — navigation principale ; le nom et le sous-titre forment un seul lien. -->
+        <div data-component="header"></div>
+        <!-- CONTENU PRINCIPAL — modifier les textes et images de cette page ici. -->
+        <main id="main">
+            <!-- PROJET — informations, description et galerie. -->
+            <section class="case">
+                <div class="case-labels">
+                    <span>Project</span>
+                    <span>Field</span>
+                    <span>Description</span>
+                    <span>Date</span>
+                </div>
+                <div class="case-meta">
+                    <div><h1>JALLEAU</h1>Typeface<br/>Personnal project</div>
+                    <div>Type design</div>
+                    <div>In memory of Franck Jalleau, a leading figure in contemporary French type design, who shared his passion for typography with me during a stone-carving workshop, inspiring what has since become my own. Drawing inspiration from the art of stone lettering, this typeface pays tribute to his legacy.</div>
+                    <div>2025</div>
+                </div>
+                <!-- GALERIE JUSTIFIÉE — déposer les médias dans le dossier du projet puis actualiser l’index. -->
+                <div class="bento" data-gallery="jalleau"></div>
+            </section>
+            <!-- LISTE DES PROJETS — composant commun chargé par JavaScript. -->
+            <div data-work="Take a look at my work"></div>
+        </main>
+        <!-- FOOTER — signature statique, navigation et horloges. -->
+        <div data-component="footer"></div>
+    </body>
+</html>

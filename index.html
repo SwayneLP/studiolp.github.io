@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width, initial-scale=1" name="viewport"/>
+        <meta content="Lucas Pernet — Freelance Art Director, Branding and Type Design" name="description"/>
+        <title>Home — Lucas Pernet</title>
+        <link href="css/style.css" rel="stylesheet"/>
+        <script defer="" src="js/config.js"></script>
+        <script defer src="./components/header.js"></script>
+        <script defer src="./components/footer.js"></script>
+        <script defer src="./components/work.js"></script>
+        <script defer src="./js/components.js"></script>
+        <script defer src="./js/project-list.js"></script>
+        <script defer src="./js/gallery-index.js"></script>
+        <script defer src="./js/bento.js"></script>
+        <script defer="" src="js/main.js"></script>
+        <link href="images/favicon.svg" rel="icon" type="image/svg+xml"/>
+    </head>
+    <body data-root="./" class="home">
+        <div data-component="skip"></div>
+        <!-- HEADER — navigation principale ; le nom et le sous-titre forment un seul lien. -->
+        <div data-component="header"></div>
+        <!-- CONTENU PRINCIPAL — modifier les textes et images de cette page ici. -->
+        <main id="main">
+            <!-- HERO — image de fond et informations superposées. -->
+            <section class="hero">
+                <img class="hero-image" alt="" src="images/hero.svg"/>
+                <div class="hero-caption">
+                    <h1>
+                        Let’s see<br/>
+                        what we could<br/>
+                        do together.
+                    </h1>
+                    <!-- Les quatre colonnes occupent la moitié droite. -->
+                    <div class="hero-details">
+                        <h2>Graphic Design</h2>
+                        <ul>
+                            <li>Typography</li>
+                            <li>Branding</li>
+                            <li>Motion Graphics</li>
+                            <li>Web</li>
+                            <li>Print</li>
+                        </ul>
+                        <h2>Working for</h2>
+                        <ul>
+                            <li>Music</li>
+                            <li>Technology</li>
+                            <li>Industry</li>
+                            <li>Self-care</li>
+                            <li>Culture</li>
+                            <li>Sports</li>
+                            <li>And more</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            <!-- LISTE DES PROJETS — composant commun chargé par JavaScript. -->
+            <div data-work="Take a look at my work"></div>
+        </main>
+        <!-- FOOTER — signature statique, navigation et horloges. -->
+        <div data-component="footer"></div>
+    </body>
+</html>
