@@ -27,6 +27,24 @@
     box-sizing: border-box;
 }
 
+html {
+    scrollbar-width: thin;
+    scrollbar-color: #888 transparent;
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #888;
+}
+
 ::selection {
     background: var(--red);
     color: var(--bg);
@@ -105,15 +123,25 @@ h1,h2,p,figure {
     color: white;
 }
 
-/* HERO — le fond couvre toute la hauteur de la fenêtre. */
+/* HERO — média au-dessus des informations. */
 .hero {
     position: relative;
-    height: 100vh;
-    height: 100dvh;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    grid-template-rows: minmax(160px, 1fr) auto;
+    gap: calc(2 * var(--pad));
+    padding-bottom: calc(2 * var(--pad));
     overflow: hidden;
     border-radius: 0 0 8px 8px;
     color: white;
-    background: #777;
+    background: var(--bg);
+}
+
+.hero-media {
+    position: relative;
+    min-height: 0;
+    overflow: hidden;
 }
 
 .hero-image {
@@ -124,12 +152,19 @@ h1,h2,p,figure {
     object-fit: cover;
 }
 
+.hero-preview {
+    opacity: 0;
+}
+
+.hero-preview.is-ready {
+    opacity: 1;
+}
+
 .hero-caption {
-    position: absolute;
-    inset: auto var(--pad) var(--pad);
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: start;
+    margin: 0 var(--pad);
 }
 
 .hero h1 {
@@ -138,12 +173,41 @@ h1,h2,p,figure {
     font-weight: 400;
 }
 
+.hero-word {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    line-height: 1.05;
+    padding-bottom: .2em;
+    margin-bottom: -.34em;
+}
+
+.hero-word > span,
+.hero-detail-word > span {
+    display: block;
+    animation: hero-word-in 350ms ease-out both;
+    animation-delay: calc(var(--word) * 45ms);
+}
+
+@keyframes hero-word-in {
+    from { transform: translateY(140%); }
+    to { transform: translateY(0); }
+}
+
 .hero-details {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     font-size: 1.05vw;
     line-height: 1.13;
     text-transform: uppercase;
+}
+
+.hero-detail-word {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    padding-bottom: .2em;
+    margin-bottom: -.2em;
 }
 
 .hero-details h2 {
@@ -155,6 +219,28 @@ h1,h2,p,figure {
     list-style: none;
     margin: 0;
     padding: 0;
+}
+
+.hero-details button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    text-transform: inherit;
+    cursor: pointer;
+}
+
+.hero-details button:hover {
+    opacity: .75;
+}
+
+.hero-details button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
 }
 
 /* INDEX DES PROJETS — titre et lignes. */
@@ -188,6 +274,48 @@ h1,h2,p,figure {
     color: #ccc;
 }
 
+.project-row.labels button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.project-row.labels button:last-child {
+    text-align: right;
+}
+
+.project-row.labels button:hover {
+    opacity: .75;
+}
+
+.project-row.labels button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+.project-row.labels button[data-direction="ascending"]::after {
+    content: " ↑";
+}
+
+.project-row.labels button[data-direction="descending"]::after {
+    content: " ↓";
+}
+
+.sort-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
 /* FOOTER — grille, signature et liens. */
 footer {
     background: var(--red);
@@ -218,6 +346,10 @@ footer nav {
 
 footer nav br {
     height: 1em;
+}
+
+footer nav .legal-link {
+    font-size: clamp(12px,1vw,16px);
 }
 
 .clocks>div {
@@ -655,6 +787,11 @@ a[href]:hover, a[href]:active, a[aria-current] {
 
     a[href] {
         transition: none;
+    }
+
+    .hero-word > span,
+    .hero-detail-word > span {
+        animation: none;
     }
 
 }

@@ -29,6 +29,7 @@ La liste commune fonctionne en local sans serveur (JavaScript classique, sans fe
 Les instructions de modification des anciennes versions ci-dessus sont remplacées par celles-ci pour les éléments communs et les galeries.
 - `components/header.js`, `footer.js`, `work.js` : HTML partagé, modifier une seule fois.
 - `js/project-list.js` : liste des projets ; `js/config.js` : coordonnées.
+- Dans la liste des projets, cliquer sur Project, Type ou Date pour trier ; cliquer à nouveau inverse l’ordre. L’ordre initial reste celui défini dans `js/project-list.js`.
 - `js/bento.js` : les médias sont disposés en lignes de hauteurs variables, sans recadrage.
 - Cliquer sur une image ou une vidéo pour l’agrandir ; utiliser les flèches à l’écran ou du clavier pour naviguer, puis cliquer autour du média, sur le bouton de fermeture ou appuyer sur Échap pour revenir à la galerie. Lorsque la réduction des animations est activée, utiliser le bouton en haut de la vidéo pour l’agrandir.
 - Déposer les images ou vidéos dans `images/<identifiant-projet>/`. Leur ordre est mélangé à chaque chargement de la page. Les anciens placeholders 1.svg à 4.svg sont ignorés dès qu’un autre média est présent. Éviter ces noms pour de vraies images SVG.
@@ -40,6 +41,10 @@ Les instructions de modification des anciennes versions ci-dessus sont remplacé
 ## Vidéos dans les galeries
 
 Déposer les fichiers MP4, WebM, MOV ou M4V dans le dossier du projet puis lancer la commande habituelle. MP4 (H.264) est recommandé : MOV et M4V dépendent des codecs et du navigateur. Les vidéos sont silencieuses, en boucle et en lecture automatique, sauf préférence de réduction des animations.
+
+## Médias du hero
+Sans catégorie sélectionnée, le hero affiche une vidéo aléatoire issue des galeries de projets. Les catégories interactives affichent un média aléatoire des projets associés au survol, au clavier ou au toucher. Modifier les associations dans `js/hero.js` ; les fichiers disponibles proviennent de l’index des galeries. Les catégories sans projet associé conservent le média initial. Si la réduction des animations est activée, la vidéo initiale reste en pause et seuls les médias fixes sont proposés pour les catégories.
+Les transitions des médias et l’apparition des textes du hero sont désactivées lorsque la réduction des animations est demandée.
 
 ## Version 8 — hero et galerie justifiée
 Le hero occupe la hauteur de la fenêtre. Il est modifiable dans index.html (texte et chemin de l'image) et dans la section HERO de css/style.css (grille). Sur mobile les informations passent sous le titre.

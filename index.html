@@ -14,6 +14,7 @@
         <script defer src="./js/project-list.js"></script>
         <script defer src="./js/gallery-index.js"></script>
         <script defer src="./js/bento.js"></script>
+        <script defer src="./js/hero.js"></script>
         <script defer="" src="js/main.js"></script>
         <link href="images/favicon.svg" rel="icon" type="image/svg+xml"/>
     </head>
@@ -23,34 +24,36 @@
         <div data-component="header"></div>
         <!-- CONTENU PRINCIPAL — modifier les textes et images de cette page ici. -->
         <main id="main">
-            <!-- HERO — image de fond et informations superposées. -->
+            <!-- HERO — média et informations. -->
             <section class="hero">
-                <video class="hero-image" alt="" src="images/hero.mov" autoplay muted loop></video>
+                <div class="hero-media" aria-hidden="true">
+                    <video class="hero-image" muted loop playsinline></video>
+                </div>
                 <div class="hero-caption">
                     <h1>
-                        Let’s see<br/>
-                        what we could<br/>
-                        do together.
+                        <span class="hero-word" style="--word: 0"><span>Let’s</span></span> <span class="hero-word" style="--word: 1"><span>see</span></span><br/>
+                        <span class="hero-word" style="--word: 2"><span>what</span></span> <span class="hero-word" style="--word: 3"><span>we</span></span> <span class="hero-word" style="--word: 4"><span>could</span></span><br/>
+                        <span class="hero-word" style="--word: 5"><span>do</span></span> <span class="hero-word" style="--word: 6"><span>together.</span></span>
                     </h1>
                     <!-- Les quatre colonnes occupent la moitié droite. -->
                     <div class="hero-details">
-                        <h2>Graphic Design</h2>
+                        <h2><span class="hero-detail-word" style="--word: 0"><span>Graphic</span></span> <span class="hero-detail-word" style="--word: 1"><span>Design</span></span></h2>
                         <ul>
-                            <li>Typography</li>
-                            <li>Branding</li>
-                            <li>Motion Graphics</li>
-                            <li>Web</li>
-                            <li>Print</li>
+                            <li><button type="button" data-hero-category="typography"><span class="hero-detail-word" style="--word: 2"><span>Typography</span></span></button></li>
+                            <li><button type="button" data-hero-category="branding"><span class="hero-detail-word" style="--word: 3"><span>Branding</span></span></button></li>
+                            <li><button type="button" data-hero-category="motion"><span class="hero-detail-word" style="--word: 4"><span>Motion</span></span> <span class="hero-detail-word" style="--word: 5"><span>Graphics</span></span></button></li>
+                            <li><button type="button" data-hero-category="web"><span class="hero-detail-word" style="--word: 6"><span>Web</span></span></button></li>
+                            <li><button type="button" data-hero-category="print"><span class="hero-detail-word" style="--word: 7"><span>Print</span></span></button></li>
                         </ul>
-                        <h2>Working for</h2>
+                        <h2><span class="hero-detail-word" style="--word: 8"><span>Working</span></span> <span class="hero-detail-word" style="--word: 9"><span>for</span></span></h2>
                         <ul>
-                            <li>Music</li>
-                            <li>Technology</li>
-                            <li>Industry</li>
-                            <li>Self-care</li>
-                            <li>Culture</li>
-                            <li>Sports</li>
-                            <li>And more</li>
+                            <li><button type="button" data-hero-category="music"><span class="hero-detail-word" style="--word: 10"><span>Music</span></span></button></li>
+                            <li><button type="button" data-hero-category="technology"><span class="hero-detail-word" style="--word: 11"><span>Technology</span></span></button></li>
+                            <li><button type="button" data-hero-category="industry"><span class="hero-detail-word" style="--word: 12"><span>Industry</span></span></button></li>
+                            <li><button type="button" data-hero-category="self-care"><span class="hero-detail-word" style="--word: 13"><span>Self-care</span></span></button></li>
+                            <li><button type="button" data-hero-category="culture"><span class="hero-detail-word" style="--word: 14"><span>Culture</span></span></button></li>
+                            <li><button type="button" data-hero-category="sports"><span class="hero-detail-word" style="--word: 15"><span>Sports</span></span></button></li>
+                            <li><button type="button" data-hero-category="more"><span class="hero-detail-word" style="--word: 16"><span>And</span></span> <span class="hero-detail-word" style="--word: 17"><span>more</span></span></button></li>
                         </ul>
                     </div>
                 </div>

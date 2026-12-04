@@ -16,8 +16,8 @@ function renderFooter(root) {
                 <br/>
                 <a data-link="bstype" href="https://www.bstype.fr/" rel="noopener noreferrer" target="_blank">BS Type</a>
                 <br/>
-                <a href="${root}mentions-legales.html" lang="fr">Mentions légales</a>
-                <a href="${root}confidentialite.html" lang="fr">Confidentialité</a>
+                <a class="legal-link" href="${root}mentions-legales.html" lang="fr">Mentions légales</a>
+                <a class="legal-link" href="${root}confidentialite.html" lang="fr">Confidentialité</a>
             </nav>
             <!-- Horloges mises à jour par js/main.js. -->
             <div class="clocks">

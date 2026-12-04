@@ -3,10 +3,11 @@
 // Les chemins sont relatifs à la racine du portfolio.
 const projectListTemplate = `
     <div class="project-row labels">
-        <span>Project</span>
-        <span>Type</span>
-        <span>Date</span>
+        <button type="button" data-sort="0" aria-label="Sort by project name">Project</button>
+        <button type="button" data-sort="1" aria-label="Sort by type">Type</button>
+        <button type="button" data-sort="2" aria-label="Sort by date">Date</button>
     </div>
+    <span class="sort-status" role="status" aria-atomic="true"></span>
     <a class="project-row" href="projets/nulle-part-ou-aller.html">
         <span>Nulle Part Où Aller</span>
         <span>Editorial and Motion Design</span>
@@ -79,5 +80,39 @@ document.querySelectorAll("[data-project-list]").forEach(container => {
         if (link.href === window.location.href.split(/[?#]/)[0]) {
             link.setAttribute("aria-current", "page");
         }
+    });
+
+    const buttons = [...container.querySelectorAll('[data-sort]')];
+    const status = container.querySelector('.sort-status');
+    const collator = new Intl.Collator(document.documentElement.lang || undefined, {
+        numeric: true,
+        sensitivity: 'base'
+    });
+    let activeColumn;
+    let ascending;
+
+    buttons.forEach(button => {
+        button.addEventListener('click', () => {
+            const column = Number(button.dataset.sort);
+            ascending = activeColumn === column ? !ascending : column !== 2;
+            activeColumn = column;
+
+            const rows = [...container.querySelectorAll('a.project-row')];
+            rows.sort((a, b) => {
+                const first = a.children[column].textContent.trim();
+                const second = b.children[column].textContent.trim();
+                return collator.compare(first, second) * (ascending ? 1 : -1);
+            });
+            rows.forEach(row => container.append(row));
+
+            buttons.forEach(item => {
+                delete item.dataset.direction;
+                item.setAttribute('aria-label', `Sort by ${item.dataset.sort === '0' ? 'project name' : item.textContent.trim().toLowerCase()}`);
+            });
+            const direction = ascending ? 'ascending' : 'descending';
+            button.dataset.direction = direction;
+            button.setAttribute('aria-label', `${button.textContent.trim()}, sorted ${direction}. Activate to sort ${ascending ? 'descending' : 'ascending'}.`);
+            status.textContent = `Projects sorted by ${button.textContent.trim()}, ${direction}.`;
+        });
     });
 });
