@@ -1,7 +1,6 @@
 // GALERIE JUSTIFIÉE — lignes indépendantes, proportions originales.
 // Hauteur souhaitée en fraction de la largeur de la galerie.
 const ROW_HEIGHT = 0.26;
-const MOBILE_ROW_HEIGHT = 0.55;
 
 let lightbox;
 let lightboxMedia;
@@ -167,14 +166,15 @@ document.querySelectorAll('[data-gallery]').forEach(gallery => {
     let lastWidth = 0;
     const items = [];
     let rowElements = [];
+    const mobileLayout = matchMedia('(max-width: 650px)');
 
     function layout() {
         const width = gallery.clientWidth;
         if (!width || !items.length) return;
         lastWidth = width;
         const gap = parseFloat(getComputedStyle(gallery).rowGap) || 0;
-        const target = width * (matchMedia('(max-width: 650px)').matches ? MOBILE_ROW_HEIGHT : ROW_HEIGHT);
-        const rows = groupRows(items, width, gap, target);
+        const target = width * ROW_HEIGHT;
+        const rows = mobileLayout.matches ? items.map(item => [item]) : groupRows(items, width, gap, target);
 
         // Réutiliser les éléments vidéo pour éviter de les recréer au redimensionnement.
         rows.forEach((row, index) => {
@@ -188,7 +188,7 @@ document.querySelectorAll('[data-gallery]').forEach(gallery => {
             const sum = row.reduce((total, item) => total + item.ratio, 0);
             const fullHeight = (width - gap * (row.length - 1)) / sum;
             // Dernière ligne : éviter d'agrandir démesurément un média isolé.
-            const height = index === rows.length - 1 ? Math.min(fullHeight, target * 1.35) : fullHeight;
+            const height = !mobileLayout.matches && index === rows.length - 1 ? Math.min(fullHeight, target * 1.35) : fullHeight;
             row.forEach((item, position) => {
                 item.figure.style.width = `${height * item.ratio}px`;
                 item.figure.style.height = `${height}px`;
@@ -273,4 +273,5 @@ document.querySelectorAll('[data-gallery]').forEach(gallery => {
     new ResizeObserver(() => {
         if (gallery.clientWidth !== lastWidth) scheduleLayout();
     }).observe(gallery);
+    mobileLayout.addEventListener('change', scheduleLayout);
 });

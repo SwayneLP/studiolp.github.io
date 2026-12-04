@@ -22,8 +22,8 @@ const heroCategories = {
     music: { projects: ['cant-stop', 'klei', 'marathon'] },
     technology: { projects: ['sony'] },
     sports: { projects: ['marathon'] },
-    industry: { projects: [] },
-    'self-care': { projects: [] },
+    industry: { projects: ['sony'] },
+    'food-and-beverages': { projects: ['delices'] },
     culture: { projects: [] },
     more: { projects: [] }
 };

@@ -30,7 +30,7 @@ Les instructions de modification des anciennes versions ci-dessus sont remplacé
 - `components/header.js`, `footer.js`, `work.js` : HTML partagé, modifier une seule fois.
 - `js/project-list.js` : liste des projets ; `js/config.js` : coordonnées.
 - Dans la liste des projets, cliquer sur Project, Type ou Date pour trier ; cliquer à nouveau inverse l’ordre. L’ordre initial reste celui défini dans `js/project-list.js`.
-- `js/bento.js` : les médias sont disposés en lignes de hauteurs variables, sans recadrage.
+- `js/bento.js` : les médias sont disposés en lignes de hauteurs variables, sans recadrage ; sur mobile, chaque média occupe une ligne.
 - Cliquer sur une image ou une vidéo pour l’agrandir ; utiliser les flèches à l’écran ou du clavier pour naviguer, puis cliquer autour du média, sur le bouton de fermeture ou appuyer sur Échap pour revenir à la galerie. Lorsque la réduction des animations est activée, utiliser le bouton en haut de la vidéo pour l’agrandir.
 - Déposer les images ou vidéos dans `images/<identifiant-projet>/`. Leur ordre est mélangé à chaque chargement de la page. Les anciens placeholders 1.svg à 4.svg sont ignorés dès qu’un autre média est présent. Éviter ces noms pour de vraies images SVG.
 - En local sur Mac, double-cliquer sur `Actualiser les images.command`, puis recharger la page. Si macOS bloque le fichier, ouvrir Terminal et lancer `bash ` suivi du chemin du fichier command (glisser-déposer). Le script utilise le Perl fourni avec macOS.
@@ -48,4 +48,4 @@ Les transitions des médias et l’apparition des textes du hero sont désactiv�
 
 ## Version 8 — hero et galerie justifiée
 Le hero occupe la hauteur de la fenêtre. Il est modifiable dans index.html (texte et chemin de l'image) et dans la section HERO de css/style.css (grille). Sur mobile les informations passent sous le titre.
-Les anciennes classes de bento ne sont plus utilisées. Les médias sont mélangés à chaque chargement, puis regroupés par lignes sans recadrage ; leur ordre reste stable au redimensionnement. Modifier ROW_HEIGHT et MOBILE_ROW_HEIGHT en tête de js/bento.js pour régler la hauteur cible. La dernière ligne peut rester incomplète afin d'éviter un agrandissement excessif. Les dimensions sont recalculées au chargement et au redimensionnement. L'actualisation des images et vidéos reste identique à la version 7.
+Les anciennes classes de bento ne sont plus utilisées. Les médias sont mélangés à chaque chargement, puis regroupés par lignes sans recadrage ; leur ordre reste stable au redimensionnement. Sur mobile, ils occupent chacun toute la largeur de la galerie. Modifier ROW_HEIGHT en tête de js/bento.js pour régler la hauteur cible sur ordinateur. La dernière ligne sur ordinateur peut rester incomplète afin d'éviter un agrandissement excessif. Les dimensions sont recalculées au chargement et au redimensionnement. L'actualisation des images et vidéos reste identique à la version 7.

@@ -75,14 +75,13 @@ const GALLERIES = {
    ],
    "sony" : [
       "0001-0040.mp4",
+      "box.jpg",
       "plonge.png",
       "POST INSTA-01.png",
       "POST INSTA-02.png",
       "POST INSTA-03.png",
       "POST INSTA-04.png",
-      "POST INSTA-05.png",
       "POST INSTA-07.png",
-      "POST INSTA-08.png",
       "profile.jpg",
       "Sans nom.png",
       "TEXTURED.mp4"
