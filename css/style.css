@@ -29,7 +29,7 @@
 
 html {
     scrollbar-width: thin;
-    scrollbar-color: #888 transparent;
+    scrollbar-color: #888 var(--bg);
 }
 
 ::-webkit-scrollbar {
@@ -38,7 +38,7 @@ html {
 }
 
 ::-webkit-scrollbar-track {
-    background: transparent;
+    background: var(--bg);
 }
 
 ::-webkit-scrollbar-thumb {

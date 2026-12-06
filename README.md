@@ -20,7 +20,7 @@ Compléter tous les champs entre crochets des pages légales, les coordonnées e
 Déposer le contenu du dossier sur un hébergement statique (par exemple GitHub Pages). Tous les liens internes sont relatifs. Activer HTTPS. Aucun déploiement n'a été effectué.
 
 ## Version 4
-Code HTML, CSS et JS indenté et annoté en français. Favicon : images/favicon.svg (logo fourni). Le footer reste au bas de la fenêtre sur les pages courtes. Les liens externes ouvrent un nouvel onglet ; les liens internes et mailto restent inchangés. LinkedIn reste à renseigner dans config.js.
+Code HTML, CSS et JS indenté et annoté en français. Favicon : images/favicon.svg (logo fourni). Le footer reste au bas de la fenêtre sur les pages courtes. Les liens externes ouvrent un nouvel onglet ; les liens internes et mailto restent inchangés.
 
 ## Version 5
 La liste commune fonctionne en local sans serveur (JavaScript classique, sans fetch). Modifier js/project-list.js pour changer toutes les listes. Le footer utilise une grille de page et une hauteur minimale de 100dvh, sans marge ni arrondi inférieur.

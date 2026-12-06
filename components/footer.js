@@ -9,7 +9,7 @@ function renderFooter(root) {
             </div>
             <nav aria-label="Footer">
                 <a data-link="instagram" href="https://www.instagram.com/pernet.lucas/" rel="noopener noreferrer" target="_blank">Instagram</a>
-                <a data-link="linkedin" href="${root}infos.html#contact">LinkedIn</a>
+                <a data-link="linkedin" href="https://www.linkedin.com/in/lucaspernetdg" rel="noopener noreferrer" target="_blank">LinkedIn</a>
                 <br/>
                 <a href="${root}index.html">Home</a>
                 <a href="${root}infos.html">Infos</a>
