@@ -267,6 +267,31 @@ h1,h2,p,figure {
     text-align: right;
 }
 
+.project-row.has-preview,
+.project-row.has-preview * {
+    cursor: none;
+}
+
+.project-preview {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 20;
+    width: 25vw;
+    height: 25vw;
+    overflow: hidden;
+    pointer-events: none;
+    background: var(--bg);
+}
+
+.project-preview img,
+.project-preview video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
 .project-row.labels {
     font-size: var(--small);
     font-weight: 700;
@@ -682,9 +707,18 @@ html.lightbox-open {
         margin-bottom: 12px;
     }
 
-    .case-meta>div:nth-child(3) {
+    .case-meta>div:first-child {
+        display: contents;
+    }
+
+    .case-meta h1,
+    .case-meta>div:nth-child(3),
+    .case-meta>div:last-child {
         grid-column: 1/-1;
-        grid-row: 2;
+    }
+
+    .case-meta>div:last-child {
+        text-align: left;
     }
 
     .hero-caption {

@@ -114,18 +114,6 @@ function transitionHeroMedia(media) {
     });
 }
 
-function resetHeroMedia() {
-    cancelPendingHeroMedia();
-    if (heroVisible === heroDefault) return;
-    finishHeroTransition();
-    if (heroDefault.paused && !heroReducedMotion.matches) {
-        heroDefault.play().catch(error => {
-            if (error.name !== 'AbortError') console.error('Unable to play hero video:', error);
-        });
-    }
-    transitionHeroMedia(heroDefault);
-}
-
 function showHeroMedia(category) {
     const config = heroCategories[category];
     const candidates = [];
@@ -139,7 +127,7 @@ function showHeroMedia(category) {
         }
     }
     if (!candidates.length) {
-        resetHeroMedia();
+        cancelPendingHeroMedia();
         return;
     }
 
@@ -170,8 +158,6 @@ function showHeroMedia(category) {
             cancelPendingHeroMedia();
             if (candidates.length) {
                 tryNextMedia();
-            } else {
-                resetHeroMedia();
             }
         }, { once: true });
         media.src = heroMediaPath(selected.project, selected.file);
@@ -186,14 +172,8 @@ document.querySelectorAll('[data-hero-category]').forEach(button => {
     button.addEventListener('pointerenter', event => {
         if (event.pointerType === 'mouse') showHeroMedia(button.dataset.heroCategory);
     });
-    button.addEventListener('pointerleave', event => {
-        if (event.pointerType === 'mouse' && !(event.relatedTarget instanceof Element && event.relatedTarget.closest('[data-hero-category]'))) resetHeroMedia();
-    });
     button.addEventListener('focus', () => {
         if (button.matches(':focus-visible')) showHeroMedia(button.dataset.heroCategory);
-    });
-    button.addEventListener('blur', event => {
-        if (!(event.relatedTarget instanceof Element && event.relatedTarget.closest('[data-hero-category]'))) resetHeroMedia();
     });
     button.addEventListener('click', () => showHeroMedia(button.dataset.heroCategory));
 });
@@ -202,13 +182,14 @@ if (heroReducedMotion.matches) heroDefault.pause();
 heroReducedMotion.addEventListener('change', () => {
     cancelPendingHeroMedia();
     finishHeroTransition();
-    heroDefault.autoplay = !heroReducedMotion.matches;
-    resetHeroMedia();
-    if (heroReducedMotion.matches) {
-        heroDefault.pause();
-    } else {
-        heroDefault.play().catch(error => {
-            if (error.name !== 'AbortError') console.error('Unable to play hero video:', error);
-        });
+    heroDefault.autoplay = !heroReducedMotion.matches && heroVisible === heroDefault;
+    if (heroVisible instanceof HTMLVideoElement) {
+        if (heroReducedMotion.matches) {
+            heroVisible.pause();
+        } else {
+            heroVisible.play().catch(error => {
+                if (error.name !== 'AbortError') console.error('Unable to play hero video:', error);
+            });
+        }
     }
 });
